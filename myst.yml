@@ -1,0 +1,37 @@
+version: 1
+project:
+  title: Berkeley Police Transparency Data Analysis
+  authors:
+    - name: Vir Shah
+    - name: Vincent Chen
+    - name: Ayush Mahale
+  github: https://github.com/UCB-stat159-f26/final-project-3-team-6
+  license:
+    content: CC-BY-4.0
+    code: BSD-3-Clause
+  exclude:
+    - instructions.md
+  toc:
+    - file: README.md
+    - file: main.ipynb
+    - title: Analysis
+      children:
+        - title: Arrests Log
+          children:
+            - file: notebooks/arrests/01_arrests_cleaning.ipynb
+            - file: notebooks/arrests/02_arrests_analysis.ipynb
+        - title: Police Beats
+          children:
+            - file: notebooks/beats/01_beats_cleaning.ipynb
+            - file: notebooks/beats/02_beats_analysis.ipynb
+        - title: Calls for Service
+          children:
+            - file: notebooks/calls/01_calls_cleaning.ipynb
+            - file: notebooks/calls/02_calls_analysis.ipynb
+        - title: Community Traffic Concern Survey
+          children:
+            - file: notebooks/survey/01_survey_cleaning.ipynb
+            - file: notebooks/survey/02_survey_analysis.ipynb
+    - file: contributions.ipynb
+site:
+  template: book-theme
