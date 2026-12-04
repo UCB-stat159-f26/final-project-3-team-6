@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MyST build output
+_build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environments
+.env
+.venv/
+
+# Raw files over GitHub's 100 MB limit should be listed here and
+# downloaded by the cleaning notebook instead of committed.
