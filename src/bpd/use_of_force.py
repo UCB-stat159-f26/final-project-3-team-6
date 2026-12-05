@@ -14,9 +14,9 @@ def clean_force_data(df):
     """
     df = df.copy().drop_duplicates()
     df = df.dropna(subset=["Incident Number", "Subject_Incident Number"])
-    df["force_level"] = df["Use of Force Level"].map({
-        "Level 1": 1, "Level 2": 2, "Level 3": 3, "Level 4": 4
-    })
+    df["force_level"] = df["Use of Force Level"].str.strip().map({
+    "Level 1": 1, "Level 2": 2, "Level 3": 3, "Level 4": 4
+})
     df["arrested"] = df["Subject Arrested"].map({"Yes": 1, "No": 0})
     df["date"] = pd.to_datetime(df["OccurredDate"], errors="coerce", utc=True)
     df["year"] = df["date"].dt.year
