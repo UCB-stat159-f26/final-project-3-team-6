@@ -1,4 +1,47 @@
-"""Functions for the Police Beats dataset.
+"""Load and validate Berkeley Police Beats data."""
 
-Owner: Vincent
-"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+SOURCE_COLUMNS = {
+    "Sector": "sector",
+    "Shape__Area": "shape_area",
+    "Shape__Length": "shape_length",
+    "areasqmile": "area_sq_mi",
+    "lengthmile": "length_mi",
+}
+
+
+def load_beats(path: str | Path) -> pd.DataFrame:
+    """Read a Police Beats CSV and return a DataFrame sorted by sector ID.
+
+    Sector IDs must be unique positive integers. Shape measurements must
+    be finite and positive. Missing mileage values are retained for the audit.
+    """
+    raw = pd.read_csv(path, encoding="utf-8-sig")
+    missing = SOURCE_COLUMNS.keys() - set(raw.columns)
+    if missing:
+        raise ValueError(f"Missing Police Beats columns: {sorted(missing)}")
+
+    beats = raw[list(SOURCE_COLUMNS)].rename(columns=SOURCE_COLUMNS)
+    beats = beats.apply(pd.to_numeric, errors="raise")
+
+    # Validate IDs before converting to integers so fractions are caught.
+    sectors = beats["sector"]
+    if (
+        beats.empty
+        or not np.isfinite(sectors).all()
+        or (sectors <= 0).any()
+        or (sectors % 1 != 0).any()
+        or sectors.duplicated().any()
+    ):
+        raise ValueError("Expected one row per positive integer sector ID")
+
+    shapes = beats[["shape_area", "shape_length"]].to_numpy()
+    if not np.isfinite(shapes).all() or (shapes <= 0).any():
+        raise ValueError("Shape measurements must be finite and positive")
+
+    return beats.astype({"sector": int}).sort_values("sector", ignore_index=True)
