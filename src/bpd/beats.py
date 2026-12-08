@@ -45,3 +45,18 @@ def load_beats(path: str | Path) -> pd.DataFrame:
         raise ValueError("Shape measurements must be finite and positive")
 
     return beats.astype({"sector": int}).sort_values("sector", ignore_index=True)
+
+
+def audit_measurements(beats: pd.DataFrame) -> pd.DataFrame:
+    """Return missing and distinct nonmissing counts for each measurement.
+
+    Accept the DataFrame produced by load_beats. Return one row per
+    measurement field, with columns field, missing, and distinct_present.
+    """
+    measurements = beats[["area_sq_mi", "length_mi", "shape_area", "shape_length"]]
+
+    return pd.DataFrame({
+        "field": measurements.columns,
+        "missing": measurements.isna().sum().to_numpy(),
+        "distinct_present": measurements.nunique(dropna=True).to_numpy(),
+    })
