@@ -5,7 +5,7 @@ import csv
 import pandas as pd
 import pytest
 
-from bpd.beats import area_shares, audit_measurements, load_beats
+from bpd.beats import area_shares, audit_measurements, load_beats, rank_shapes
 from bpd.paths import DATA_RAW
 
 
@@ -66,3 +66,18 @@ def test_area_shares_orders_largest_first_and_breaks_ties_by_sector():
 
     assert shares["sector"].tolist() == [1, 2, 7]
     assert shares["area_share_pct"].tolist() == pytest.approx([60, 20, 20])
+
+
+def test_rank_shapes_averages_ties_and_calculates_rank_gaps():
+    """Check that tied areas receive average ranks and gaps keep their sign."""
+    beats = pd.DataFrame({
+        "sector": [1, 2, 3],
+        "shape_area": [2, 5, 2],
+        "shape_length": [5, 4, 3],
+    })
+
+    ranks = rank_shapes(beats)
+
+    assert ranks["area_rank"].tolist() == [2.5, 1, 2.5]
+    assert ranks["perimeter_rank"].tolist() == [1, 2, 3]
+    assert ranks["rank_gap"].tolist() == [1.5, -1, -0.5]
