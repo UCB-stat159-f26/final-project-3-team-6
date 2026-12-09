@@ -2,9 +2,10 @@
 
 import csv
 
+import pandas as pd
 import pytest
 
-from bpd.beats import audit_measurements, load_beats
+from bpd.beats import area_shares, audit_measurements, load_beats
 from bpd.paths import DATA_RAW
 
 
@@ -52,3 +53,16 @@ def test_audit_measurements_reports_missing_and_distinct_counts():
         "shape_area": 14,
         "shape_length": 14,
     }
+
+
+def test_area_shares_orders_largest_first_and_breaks_ties_by_sector():
+    """Check percentages and tie ordering using a total area of 10."""
+    beats = pd.DataFrame({
+        "sector": [7, 2, 1],
+        "shape_area": [2, 2, 6],
+    })
+
+    shares = area_shares(beats)
+
+    assert shares["sector"].tolist() == [1, 2, 7]
+    assert shares["area_share_pct"].tolist() == pytest.approx([60, 20, 20])
