@@ -5,7 +5,13 @@ import csv
 import pandas as pd
 import pytest
 
-from bpd.beats import area_shares, audit_measurements, load_beats, rank_shapes
+from bpd.beats import (
+    area_shares,
+    audit_measurements,
+    leave_one_out_rank_agreement,
+    load_beats,
+    rank_shapes,
+)
 from bpd.paths import DATA_RAW
 
 
@@ -81,3 +87,17 @@ def test_rank_shapes_averages_ties_and_calculates_rank_gaps():
     assert ranks["area_rank"].tolist() == [2.5, 1, 2.5]
     assert ranks["perimeter_rank"].tolist() == [1, 2, 3]
     assert ranks["rank_gap"].tolist() == [1.5, -1, -0.5]
+
+
+def test_leave_one_out_rank_agreement_recalculates_ranks():
+    """Check rank correlations after omitting each of four example beats."""
+    beats = pd.DataFrame({
+        "sector": [1, 2, 3, 4],
+        "shape_area": [4, 3, 2, 1],
+        "shape_length": [4, 2, 3, 1],
+    })
+
+    results = leave_one_out_rank_agreement(beats)
+
+    assert results["omitted_sector"].tolist() == [1, 2, 3, 4]
+    assert results["spearman_r"].tolist() == pytest.approx([0.5, 1, 1, 0.5])
