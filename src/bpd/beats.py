@@ -60,3 +60,19 @@ def audit_measurements(beats: pd.DataFrame) -> pd.DataFrame:
         "missing": measurements.isna().sum().to_numpy(),
         "distinct_present": measurements.nunique(dropna=True).to_numpy(),
     })
+
+
+def area_shares(beats: pd.DataFrame) -> pd.DataFrame:
+    """Return each sector's percentage of the total reported shape area.
+
+    The input is a DataFrame with sector IDs and positive shape_area values.
+    The output has columns sector and area_share_pct, ordered from largest
+    share to smallest. Ties are ordered by sector ID.
+    """
+    total_area = beats["shape_area"].sum()
+    shares = beats[["sector"]].assign(
+        area_share_pct=100 * beats["shape_area"] / total_area
+    )
+    return shares.sort_values(
+        ["area_share_pct", "sector"], ascending=[False, True], ignore_index=True
+    )
