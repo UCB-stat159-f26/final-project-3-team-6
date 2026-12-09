@@ -93,3 +93,31 @@ def rank_shapes(beats: pd.DataFrame) -> pd.DataFrame:
 
     # A positive gap means the beat ranks closer to first by perimeter.
     return ranks.assign(rank_gap=ranks["area_rank"] - ranks["perimeter_rank"])
+
+
+def leave_one_out_rank_agreement(beats: pd.DataFrame) -> pd.DataFrame:
+    """Recalculate the rank correlation after omitting each beat in turn.
+
+    The input is a cleaned DataFrame with at least three sectors. The
+    output contains one row per omitted sector, with columns
+    omitted_sector and spearman_r. A constant rank series gives NaN.
+    """
+    if len(beats) < 3:
+        raise ValueError("At least three sectors are required")
+
+    results = []
+    for sector in beats["sector"]:
+        remaining = beats.loc[beats["sector"].ne(sector)]
+
+        # Recompute both rankings using only the remaining beats.
+        ranks = rank_shapes(remaining)
+        area = ranks["area_rank"]
+        perimeter = ranks["perimeter_rank"]
+
+        correlation = np.nan
+        if area.nunique() > 1 and perimeter.nunique() > 1:
+            correlation = area.corr(perimeter)
+
+        results.append({"omitted_sector": sector, "spearman_r": correlation})
+
+    return pd.DataFrame(results)
