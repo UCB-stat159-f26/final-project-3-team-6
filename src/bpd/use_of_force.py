@@ -81,3 +81,17 @@ def yearly_arrest_rates(df):
     ).reset_index()
     summary["arrest_rate"] = 100 * summary["arrests"] / summary["total"]
     return summary
+
+def test_force_arrest_association(df):
+    """Test independence between force level and arrest outcome.
+
+    Excludes Level 4 due to its small sample size.
+    Returns the chi-square statistic, p-value, and degrees of freedom.
+    """
+    from scipy.stats import chi2_contingency
+
+    df = df[df["force_level"].isin([1, 2, 3])]
+    table = pd.crosstab(df["force_level"], df["arrested"])
+    chi2, p, dof, expected = chi2_contingency(table)
+
+    return chi2, p, dof

@@ -95,3 +95,17 @@ def test_force_level_whitespace():
 
     assert len(result) == 2
     assert result["force_level"].tolist() == [1, 2]
+
+def test_chi_square_association():
+    from bpd.use_of_force import test_force_arrest_association
+
+    df = pd.DataFrame({
+        "force_level": [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3],
+        "arrested": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+    })
+
+    chi2, p, dof = test_force_arrest_association(df)
+
+    assert abs(chi2 - 8.0) < 1e-8
+    assert abs(p - 0.0183156389) < 1e-8
+    assert dof == 2
