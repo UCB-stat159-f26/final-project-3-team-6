@@ -4,7 +4,7 @@ import csv
 
 import pytest
 
-from bpd.beats import load_beats
+from bpd.beats import audit_measurements, load_beats
 from bpd.paths import DATA_RAW
 
 
@@ -33,3 +33,22 @@ def test_load_beats_reports_missing_column(tmp_path):
 
     with pytest.raises(ValueError, match=r"Missing Police Beats columns:.*Shape__Length"):
         load_beats(incomplete)
+
+
+def test_audit_measurements_reports_missing_and_distinct_counts():
+    """Verify the measurement counts in the committed Police Beats CSV."""
+    beats = load_beats(DATA_RAW / "Police_Beats.csv")
+    audit = audit_measurements(beats).set_index("field")
+
+    assert audit["missing"].to_dict() == {
+        "area_sq_mi": 10,
+        "length_mi": 10,
+        "shape_area": 0,
+        "shape_length": 0,
+    }
+    assert audit["distinct_present"].to_dict() == {
+        "area_sq_mi": 1,
+        "length_mi": 1,
+        "shape_area": 14,
+        "shape_length": 14,
+    }
