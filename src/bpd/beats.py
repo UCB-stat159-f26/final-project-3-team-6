@@ -76,3 +76,20 @@ def area_shares(beats: pd.DataFrame) -> pd.DataFrame:
     return shares.sort_values(
         ["area_share_pct", "sector"], ascending=[False, True], ignore_index=True
     )
+
+
+def rank_shapes(beats: pd.DataFrame) -> pd.DataFrame:
+    """Return area and perimeter ranks for each sector.
+
+    The input has columns sector, shape_area, and shape_length. The
+    output keeps the input row order and includes sector, area_rank,
+    perimeter_rank, and rank_gap. Rank 1 means largest, and tied values
+    receive their average rank.
+    """
+    ranks = beats[["sector"]].assign(
+        area_rank=beats["shape_area"].rank(ascending=False, method="average"),
+        perimeter_rank=beats["shape_length"].rank(ascending=False, method="average"),
+    )
+
+    # A positive gap means the beat ranks closer to first by perimeter.
+    return ranks.assign(rank_gap=ranks["area_rank"] - ranks["perimeter_rank"])
