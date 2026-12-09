@@ -81,3 +81,17 @@ def test_conflicting_arrest_outcomes():
 
     with pytest.raises(ValueError):
         aggregate_subjects(df)
+
+def test_force_level_whitespace():
+    df = pd.DataFrame({
+        "Incident Number": [1, 2],
+        "Subject_Incident Number": [1, 2],
+        "Use of Force Level": ["Level 1 ", "Level 2 "],
+        "Subject Arrested": ["Yes", "No"],
+        "OccurredDate": ["2024-01-01", "2024-01-02"]
+    })
+
+    result = clean_force_data(df)
+
+    assert len(result) == 2
+    assert result["force_level"].tolist() == [1, 2]
