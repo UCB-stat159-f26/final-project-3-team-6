@@ -80,3 +80,20 @@ def clean_survey(raw):
         r"(?i)\b(\d+)\s+citations?\b", expand=False
     ).astype("Int64")
     return survey
+
+
+def explode_concerns(survey):
+    """
+    Split each report's selected concerns into separate rows.
+
+    Parameters:
+        survey (pd.DataFrame): Cleaned reports with report_id and concerns.
+
+    Returns:
+        pd.DataFrame: One report_id and concern per distinct selection.
+        Reports without a selected concern have no rows in this table.
+    """
+    choices = survey["concerns"].astype("string").str.split(",")
+    pairs = survey[["report_id"]].assign(concern=choices).explode("concern")
+    pairs["concern"] = pairs["concern"].astype("string").str.strip()
+    return pairs.loc[pairs["concern"].ne("")].drop_duplicates(ignore_index=True)
