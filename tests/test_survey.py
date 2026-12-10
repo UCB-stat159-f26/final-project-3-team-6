@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from bpd.survey import clean_survey
+from bpd.survey import clean_survey, explode_concerns
 
 
 def raw_reports(*overrides):
@@ -70,3 +70,30 @@ def test_clean_survey_keeps_reports_with_missing_answers():
     assert str(submitted.tz) == "America/Los_Angeles"
     assert submitted == pd.Timestamp("2026-06-30 23:30", tz="America/Los_Angeles")
     assert reports.loc[0, ["observed", "response_date", "concerns", "time_periods"]].isna().all()
+
+
+def test_explode_concerns_counts_each_selection_once_per_report():
+    """Keep shared concerns on separate reports and count repeats only once within a report."""
+    reports = pd.DataFrame({
+        "report_id": [17, 42],
+        "concerns": ["Speeding", "Speeding, Reckless driving, Speeding"],
+        "official_response": [True, False],
+    })
+    expected = pd.DataFrame({
+        "report_id": [17, 42, 42],
+        "concern": pd.Series(["Speeding", "Speeding", "Reckless driving"], dtype="string"),
+    })
+
+    pd.testing.assert_frame_equal(explode_concerns(reports), expected)
+
+
+def test_explode_concerns_skips_unanswered_choices():
+    """Drop missing and blank choices while keeping a resident's explicit Other selection."""
+    reports = pd.DataFrame({
+        "report_id": [8, 15, 29, 30],
+        "concerns": [pd.NA, "", " , ", ", Other, "],
+    })
+    pairs = explode_concerns(reports)
+
+    assert pairs["report_id"].tolist() == [30]
+    assert pairs["concern"].tolist() == ["Other"]
