@@ -16,10 +16,10 @@ project:
     - file: main.ipynb
     - title: Analysis
       children:
-        - title: Arrests Log
+        - title: Use of Force
           children:
-            - file: notebooks/arrests/01_arrests_cleaning.ipynb
-            - file: notebooks/arrests/02_arrests_analysis.ipynb
+            - file: notebooks/use_of_force/01_use_of_force_cleaning.ipynb
+            - file: notebooks/use_of_force/02_use_of_force_analysis.ipynb
         - title: Police Beats
           children:
             - file: notebooks/beats/01_beats_cleaning.ipynb
