@@ -3,3 +3,4 @@ AI Usage Documentation
 
 Vincent Chen — Police Beats
 I used ChatGPT (Codex) to draft and revise the Police Beats Python functions, tests, notebook code, figures, report text, and reflection. I also used it for step-by-step Git and JupyterHub guidance. On the rebuild branch, I applied the changes, ran the tests and notebooks, checked the generated tables and figures, and committed and pushed each update.
+For the use-of-force analysis, we used ChatGPT and Claude to assist with  data cleaning, aggregating records into unique pairs, writing code to create visualizations, implementing a chi-square test of independence, and writing unit tests. We also used ChatGPT to troubleshoot errors involving whitespace in categorical variables, empty datasets, and notebook execution. We executed the code, reviewed the outputs, and verified that the tests passed and both notebooks could run automatically.
