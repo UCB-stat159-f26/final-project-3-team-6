@@ -4,6 +4,7 @@ import pandas as pd
 
 TIMEZONE = "America/Los_Angeles"
 CALL_TYPE = r"^(?:CFS )?(?P<call_code>.+?) - (?P<call_type>.+)$"
+FLAGS = {"mental_health": "Mental Health", "homeless": "Homeless"}
 
 
 def clean_calls(raw):
@@ -38,3 +39,28 @@ def clean_calls(raw):
         "priority": priority.mask(priority == ""),
         "dispositions": calls["Dispositions"],
     }).sort_values("created", ignore_index=True)
+
+
+def flag_dispositions(calls, flags=None):
+    """
+    Add a True/False column for each disposition label of interest.
+
+    Parameters:
+        calls (pd.DataFrame): Cleaned calls with a dispositions column of
+            comma-separated labels.
+        flags (dict): Maps each new column name to the exact label it
+            detects. Defaults to FLAGS (mental_health and homeless).
+
+    Returns:
+        pd.DataFrame: A copy of calls with one boolean column per flag.
+    """
+    flags = flags or FLAGS
+    indicators = (
+        calls["dispositions"]
+        .str.replace(r"\s*,\s*", ",", regex=True)
+        .str.get_dummies(sep=",")
+        .reindex(columns=list(flags.values()), fill_value=0)
+        .set_axis(list(flags), axis=1)
+        .astype(bool)
+    )
+    return calls.join(indicators)
