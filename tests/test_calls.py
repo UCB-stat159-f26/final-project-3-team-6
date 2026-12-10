@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from bpd.calls import clean_calls
+from bpd.calls import clean_calls, flag_dispositions
 
 
 def utc_ms(moment):
@@ -81,3 +81,37 @@ def test_clean_calls_blanks_priority_without_a_level():
     pd.testing.assert_series_equal(
         calls["priority"], pd.Series(["2", "1F", None], name="priority"), check_dtype=False
     )
+
+
+@pytest.mark.parametrize(
+    "dispositions, mental_health, homeless",
+    [
+        ("Mental Health", True, False),
+        ("Homeless, MDT Narrative Only, Mental Health", True, True),
+        ("Homeless ,Mental Health", True, True),
+        ("Homeless Shelter Referral", False, False),
+        (None, False, False),
+    ],
+    ids=["single label", "among other labels", "uneven spacing", "longer label", "no disposition"],
+)
+def test_flag_dispositions_matches_whole_labels(dispositions, mental_health, homeless):
+    """Check the default flags against one call's disposition string."""
+    calls = pd.DataFrame({"dispositions": pd.Series([dispositions], dtype="string")})
+    call = flag_dispositions(calls).iloc[0]
+
+    assert (call["mental_health"], call["homeless"]) == (mental_health, homeless)
+
+
+def test_flag_dispositions_accepts_custom_labels():
+    """Check custom flags including a label that never appears without touching the input."""
+    calls = pd.DataFrame({
+        "incident_number": ["A", "B"],
+        "dispositions": ["RIPA", "Arrest only (no Case)"],
+    })
+
+    flagged = flag_dispositions(calls, {"ripa": "RIPA", "fire": "Fire Incident"})
+
+    assert flagged.columns.tolist() == ["incident_number", "dispositions", "ripa", "fire"]
+    assert flagged["ripa"].tolist() == [True, False]
+    assert not flagged["fire"].any()
+    assert "ripa" not in calls
