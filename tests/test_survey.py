@@ -1,1 +1,1 @@
-"""Tests for bpd.survey. Owner: Ayush"""
+"""Tests for bpd.survey."""
