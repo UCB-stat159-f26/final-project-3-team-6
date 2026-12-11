@@ -4,7 +4,15 @@
 
 **Website:** <https://ucb-stat159-f26.github.io/final-project-3-team-6/>
 
-*Project description and motivation: TODO.*
+This project analyzes publicly available data from the
+Berkeley Police Transparency Hub to better understand
+police activity, geographic patrol areas, arrest outcomes,
+and community traffic concerns.
+
+Using reproducible data cleaning, statistical analysis,
+and visualizations, we examine patterns across four
+datasets and discuss the implications and limitations
+of our findings.
 
 ## Data
 
@@ -12,7 +20,7 @@ All data comes from the [Berkeley Police Transparency Hub](https://bpd-transpare
 
 | Dataset | Owner |
 |---|---|
-| Arrests Log | Vir |
+| Use of Force | Vir |
 | Police Beats | Vincent |
 | Calls for Service | Ayush |
 | Community Traffic Concern Survey | Ayush |
