@@ -16,4 +16,5 @@ dependencies:
   - ipykernel
   - nbconvert
   - pytest
+  - nodejs=22
   - mystmd

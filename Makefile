@@ -22,7 +22,8 @@ test:
 	pytest
 
 html:
-	myst build --html
+	# Use the active Conda environment's Node.js when a shell also loads NVM.
+	PATH="$${CONDA_PREFIX:+$$CONDA_PREFIX/bin:}$$PATH" myst build --html
 
 clean:
 	rm -rf _build
