@@ -1,0 +1,306 @@
+report_id,concern
+8,Failure to yield to pedestrians
+8,Ignoring traffic signs or signals
+9,Speeding
+9,Failure to yield to pedestrians
+9,Ignoring traffic signs or signals
+9,Reckless driving
+10,Speeding
+10,Ignoring traffic signs or signals
+10,Reckless driving
+11,Speeding
+11,Ignoring traffic signs or signals
+12,Speeding
+12,Ignoring traffic signs or signals
+12,Reckless driving
+13,Failure to yield to pedestrians
+13,Ignoring traffic signs or signals
+14,Ignoring traffic signs or signals
+15,Ignoring traffic signs or signals
+16,Other
+17,Speeding
+17,Failure to yield to pedestrians
+24,Speeding
+26,Speeding
+26,Other
+27,Speeding
+27,Failure to yield to pedestrians
+27,Ignoring traffic signs or signals
+28,Speeding
+28,Ignoring traffic signs or signals
+29,Ignoring traffic signs or signals
+30,Speeding
+31,Speeding
+31,Failure to yield to pedestrians
+31,Ignoring traffic signs or signals
+31,Reckless driving
+31,Other
+32,Speeding
+32,Failure to yield to pedestrians
+33,Speeding
+33,Ignoring traffic signs or signals
+34,Speeding
+34,Ignoring traffic signs or signals
+35,Speeding
+35,Ignoring traffic signs or signals
+36,Ignoring traffic signs or signals
+37,Speeding
+37,Ignoring traffic signs or signals
+38,Ignoring traffic signs or signals
+39,Ignoring traffic signs or signals
+40,Failure to yield to pedestrians
+40,Ignoring traffic signs or signals
+41,Speeding
+41,Ignoring traffic signs or signals
+42,Ignoring traffic signs or signals
+43,Speeding
+43,Ignoring traffic signs or signals
+44,Failure to yield to pedestrians
+44,Ignoring traffic signs or signals
+44,Reckless driving
+45,Ignoring traffic signs or signals
+46,Ignoring traffic signs or signals
+47,Ignoring traffic signs or signals
+48,Speeding
+48,Ignoring traffic signs or signals
+48,Reckless driving
+49,Ignoring traffic signs or signals
+50,Ignoring traffic signs or signals
+51,Speeding
+51,Ignoring traffic signs or signals
+52,Speeding
+52,Ignoring traffic signs or signals
+53,Speeding
+54,Speeding
+54,Ignoring traffic signs or signals
+55,Speeding
+55,Ignoring traffic signs or signals
+56,Ignoring traffic signs or signals
+57,Ignoring traffic signs or signals
+58,Speeding
+58,Ignoring traffic signs or signals
+59,Speeding
+59,Failure to yield to pedestrians
+59,Ignoring traffic signs or signals
+60,Speeding
+60,Ignoring traffic signs or signals
+61,Ignoring traffic signs or signals
+62,Ignoring traffic signs or signals
+63,Speeding
+63,Ignoring traffic signs or signals
+64,Ignoring traffic signs or signals
+65,Ignoring traffic signs or signals
+66,Ignoring traffic signs or signals
+67,Speeding
+67,Ignoring traffic signs or signals
+68,Ignoring traffic signs or signals
+69,Ignoring traffic signs or signals
+70,Speeding
+70,Ignoring traffic signs or signals
+70,Reckless driving
+71,Speeding
+71,Ignoring traffic signs or signals
+71,Reckless driving
+72,Speeding
+72,Failure to yield to pedestrians
+72,Ignoring traffic signs or signals
+73,Ignoring traffic signs or signals
+74,Speeding
+74,Ignoring traffic signs or signals
+74,Reckless driving
+74,Other
+75,Speeding
+75,Ignoring traffic signs or signals
+76,Failure to yield to pedestrians
+76,Reckless driving
+77,Other
+78,Ignoring traffic signs or signals
+79,Speeding
+79,Ignoring traffic signs or signals
+80,Speeding
+80,Failure to yield to pedestrians
+80,Ignoring traffic signs or signals
+80,Reckless driving
+81,Speeding
+81,Ignoring traffic signs or signals
+82,Speeding
+82,Failure to yield to pedestrians
+83,Failure to yield to pedestrians
+83,Ignoring traffic signs or signals
+84,Ignoring traffic signs or signals
+84,Other
+87,Other
+88,Other
+89,Speeding
+89,Failure to yield to pedestrians
+89,Ignoring traffic signs or signals
+89,Reckless driving
+90,Speeding
+90,Ignoring traffic signs or signals
+91,Ignoring traffic signs or signals
+92,Speeding
+92,Failure to yield to pedestrians
+92,Ignoring traffic signs or signals
+93,Ignoring traffic signs or signals
+94,Speeding
+95,Ignoring traffic signs or signals
+96,Speeding
+96,Ignoring traffic signs or signals
+96,Reckless driving
+97,Speeding
+97,Failure to yield to pedestrians
+97,Ignoring traffic signs or signals
+97,Reckless driving
+98,Ignoring traffic signs or signals
+99,Speeding
+99,Failure to yield to pedestrians
+99,Ignoring traffic signs or signals
+99,Reckless driving
+100,Other
+101,Failure to yield to pedestrians
+101,Ignoring traffic signs or signals
+102,Ignoring traffic signs or signals
+103,Ignoring traffic signs or signals
+104,Speeding
+104,Failure to yield to pedestrians
+104,Ignoring traffic signs or signals
+104,Reckless driving
+105,Other
+106,Speeding
+106,Failure to yield to pedestrians
+106,Ignoring traffic signs or signals
+106,Reckless driving
+107,Speeding
+107,Failure to yield to pedestrians
+107,Ignoring traffic signs or signals
+107,Reckless driving
+108,Ignoring traffic signs or signals
+109,Speeding
+109,Ignoring traffic signs or signals
+109,Reckless driving
+110,Speeding
+110,Failure to yield to pedestrians
+110,Ignoring traffic signs or signals
+110,Reckless driving
+111,Speeding
+111,Ignoring traffic signs or signals
+112,Ignoring traffic signs or signals
+113,Other
+114,Other
+115,Speeding
+115,Reckless driving
+116,Other
+117,Failure to yield to pedestrians
+117,Other
+118,Ignoring traffic signs or signals
+118,Other
+119,Speeding
+119,Ignoring traffic signs or signals
+119,Reckless driving
+120,Other
+121,Speeding
+121,Failure to yield to pedestrians
+121,Ignoring traffic signs or signals
+121,Reckless driving
+122,Ignoring traffic signs or signals
+122,Reckless driving
+123,Other
+124,Failure to yield to pedestrians
+126,Speeding
+126,Failure to yield to pedestrians
+126,Ignoring traffic signs or signals
+127,Speeding
+127,Other
+128,Failure to yield to pedestrians
+128,Ignoring traffic signs or signals
+129,Failure to yield to pedestrians
+129,Ignoring traffic signs or signals
+130,Speeding
+130,Failure to yield to pedestrians
+130,Ignoring traffic signs or signals
+130,Reckless driving
+131,Ignoring traffic signs or signals
+132,Speeding
+132,Ignoring traffic signs or signals
+133,Speeding
+133,Reckless driving
+133,Other
+134,Speeding
+134,Failure to yield to pedestrians
+134,Reckless driving
+135,Other
+136,Failure to yield to pedestrians
+136,Ignoring traffic signs or signals
+136,Reckless driving
+137,Other
+138,Other
+139,Failure to yield to pedestrians
+140,Speeding
+140,Failure to yield to pedestrians
+140,Ignoring traffic signs or signals
+141,Failure to yield to pedestrians
+142,Speeding
+142,Failure to yield to pedestrians
+142,Ignoring traffic signs or signals
+142,Reckless driving
+143,Speeding
+143,Ignoring traffic signs or signals
+144,Failure to yield to pedestrians
+144,Reckless driving
+145,Ignoring traffic signs or signals
+145,Reckless driving
+146,Ignoring traffic signs or signals
+147,Speeding
+147,Failure to yield to pedestrians
+147,Ignoring traffic signs or signals
+147,Reckless driving
+147,Other
+148,Other
+149,Ignoring traffic signs or signals
+150,Ignoring traffic signs or signals
+151,Failure to yield to pedestrians
+151,Ignoring traffic signs or signals
+152,Ignoring traffic signs or signals
+153,Reckless driving
+153,Other
+154,Other
+155,Failure to yield to pedestrians
+155,Ignoring traffic signs or signals
+155,Reckless driving
+156,Ignoring traffic signs or signals
+157,Failure to yield to pedestrians
+158,Failure to yield to pedestrians
+159,Speeding
+159,Ignoring traffic signs or signals
+160,Speeding
+160,Failure to yield to pedestrians
+161,Ignoring traffic signs or signals
+162,Ignoring traffic signs or signals
+163,Speeding
+163,Ignoring traffic signs or signals
+164,Speeding
+164,Ignoring traffic signs or signals
+165,Speeding
+165,Ignoring traffic signs or signals
+165,Reckless driving
+166,Ignoring traffic signs or signals
+167,Speeding
+167,Reckless driving
+168,Speeding
+168,Reckless driving
+169,Ignoring traffic signs or signals
+169,Reckless driving
+169,Other
+170,Ignoring traffic signs or signals
+171,Speeding
+171,Ignoring traffic signs or signals
+171,Reckless driving
+172,Ignoring traffic signs or signals
+172,Reckless driving
+173,Speeding
+173,Failure to yield to pedestrians
+174,Reckless driving
+175,Failure to yield to pedestrians
+175,Ignoring traffic signs or signals
+176,Ignoring traffic signs or signals
+177,Ignoring traffic signs or signals
