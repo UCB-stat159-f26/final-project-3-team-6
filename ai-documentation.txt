@@ -2,5 +2,24 @@ AI Usage Documentation
 
 
 Vincent Chen — Police Beats
-I used ChatGPT (Codex) to draft and revise the Police Beats Python functions, tests, notebook code, figures, report text, and reflection. I also used it for step-by-step Git and JupyterHub guidance. On the rebuild branch, I applied the changes, ran the tests and notebooks, checked the generated tables and figures, and committed and pushed each update.
-For the use-of-force analysis, we used ChatGPT and Claude to assist with  data cleaning, aggregating records into unique pairs, writing code to create visualizations, implementing a chi-square test of independence, and writing unit tests. We also used ChatGPT to troubleshoot errors involving whitespace in categorical variables, empty datasets, and notebook execution. We executed the code, reviewed the outputs, and verified that the tests passed and both notebooks could run automatically.
+I used ChatGPT (Codex) to draft and revise the Police Beats Python functions, tests, notebook code, figures, report text, and reflection. 
+I also used it for step-by-step Git and JupyterHub guidance. On the rebuild branch, 
+I applied the changes, ran the tests and notebooks, checked the generated tables and figures, and committed and pushed each update.
+For the use-of-force analysis, we used ChatGPT and Claude to assist with  data cleaning, aggregating records into unique pairs, writing code to create visualizations, implementing a chi-square test of independence, and writing unit tests. 
+We also used ChatGPT to troubleshoot errors involving whitespace in categorical variables, empty datasets, and notebook execution. 
+We executed the code, reviewed the outputs, and verified that the tests passed and both notebooks could run automatically.
+
+Ayush — Calls for Service and Community Traffic Concern Survey
+I used ChatGPT while working on the Calls for Service and Community Traffic Concern Survey datasets.
+ChatGPT helped draft and revise data retrieval and cleaning code, unit tests, analysis notebooks, and figures.
+For Calls for Service, this included converting timestamps to Berkeley time, identifying disposition labels,
+and comparing their shares by year and call type. I also asked for explanations of logistic regression,
+odds ratios, and confidence intervals to help me understand the trend analysis. I also used it for debugging at quite a few steps.
+
+For the survey, I used AI to help combine labels from the two versions of the form, organize reports
+with multiple concerns, and distinguish blank response fields from explicit no-response answers.
+It also helped with plotting report locations over police beat boundaries and summarizing documented BPD responses.
+
+I used ChatGPT to troubleshoot notebook execution and GitHub Pages errors and to draft or revise notebook explanations,
+report findings, the conclusion, and my contributions and reflection. I reviewed the changes and outputs,
+asked follow-up questions about the methods, and edited the wording before committing.
